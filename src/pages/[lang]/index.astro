@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import RequestForm from '../../components/RequestForm.astro';
+import { t, langs } from '../../i18n/strings';
+import type { Lang } from '../../data/categories';
+import { regions } from '../../data/serviceArea';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const phone = import.meta.env.PUBLIC_TECH_PHONE;
+---
+<Base lang={lang} fullTitle={s.seoTitle} structuredData>
+  <section class="hero container">
+    <h1>{s.heroTitle}</h1>
+    <p>{s.heroSubtitle}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#request">{s.heroCta}</a>
+      {phone && <a class="btn btn-ghost" href={`tel:${phone}`}>📞 {s.callDirect}</a>}
+    </div>
+  </section>
+
+  <section class="container about">
+    <ul class="stats">
+      {s.stats.map((st) => (
+        <li><strong>{st.value}</strong><span>{st.label}</span></li>
+      ))}
+    </ul>
+    <div class="about-grid">
+      <div class="about-card">
+        <h2>{s.aboutTitle}</h2>
+        {s.aboutText.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="about-card">
+        <h2>{s.servicesTitle}</h2>
+        <ul class="services">
+          {s.services.map((sv) => <li>{sv}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container area" id="area">
+    <h2>{s.areaTitle}</h2>
+    <p>{s.areaText}</p>
+    <div class="area-grid">
+      {regions.map((r) => (
+        <div class="area-card">
+          <h3>{r.name[lang]}</h3>
+          <ul>{r.cities.map((c) => <li>{c[lang]}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <p class="area-note">{s.areaOutside}</p>
+  </section>
+
+  <section class="container">
+    <h2>{s.howTitle}</h2>
+    <ol class="steps">
+      {s.steps.map((step, i) => (
+        <li>
+          <span class="step-num">{lang === 'fa' ? (i + 1).toLocaleString('fa-IR') : i + 1}</span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <RequestForm lang={lang} />
+</Base>

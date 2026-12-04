@@ -1,0 +1,86 @@
+---
+import type { Lang } from '../data/categories';
+import { t } from '../i18n/strings';
+import { allCities } from '../data/serviceArea';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  path?: string; // path after /{lang}/, used for the language switch
+  structuredData?: boolean; // emit LocalBusiness JSON-LD (home pages)
+  noindex?: boolean;
+  fullTitle?: string; // use as-is instead of "title | siteName"
+}
+const { lang, title, path = '', structuredData = false, noindex = false, fullTitle: fullTitleProp } = Astro.props;
+const s = t(lang);
+const other: Lang = lang === 'fa' ? 'en' : 'fa';
+const phone = import.meta.env.PUBLIC_TECH_PHONE;
+const site = Astro.site!;
+const url = (l: Lang) => new URL(`/${l}/${path}`, site).href;
+const fullTitle = fullTitleProp ?? (title ? `${title} | ${s.siteName}` : s.siteName);
+
+// Google uses this to understand the business type and the area it serves.
+const jsonLd = structuredData && {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: s.siteName,
+  description: s.metaDescription,
+  url: url(lang),
+  ...(phone ? { telephone: phone } : {}),
+  address: { '@type': 'PostalAddress', addressLocality: 'Toronto', addressRegion: 'ON', addressCountry: 'CA' },
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Greater Toronto Area' },
+    ...allCities.map((name) => ({ '@type': 'City', name })),
+  ],
+  knowsAbout: ['Medical equipment repair', 'Biomedical equipment maintenance', 'Board-level electronics repair'],
+  inLanguage: lang,
+};
+---
+<!doctype html>
+<html lang={lang} dir={s.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={s.metaDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url(lang)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" hreflang="fa" href={url('fa')} />
+    <link rel="alternate" hreflang="en" href={url('en')} />
+    <link rel="alternate" hreflang="x-default" href={url('en')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={s.metaDescription} />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:locale" content={lang === 'fa' ? 'fa_IR' : 'en_CA'} />
+    <meta name="geo.region" content="CA-ON" />
+    <meta name="geo.placename" content="Toronto" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href={`/${lang}/`} class="brand">
+          <img src="/favicon.svg" alt="" width="28" height="28" />
+          <span>{s.siteName}</span>
+        </a>
+        <nav class="header-actions">
+          {phone && <a class="link-phone" href={`tel:${phone}`} dir="ltr">{phone}</a>}
+          <a class="lang-switch" href={`/${other}/${path}`} hreflang={other} lang={other}>{s.switchLang}</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p>{s.siteName} · {s.footer}</p>
+      </div>
+    </footer>
+  </body>
+</html>

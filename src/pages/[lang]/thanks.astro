@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, langs } from '../../i18n/strings';
+import type { Lang } from '../../data/categories';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+---
+<Base lang={lang} title={s.thanksTitle} path="thanks/" noindex>
+  <section class="thanks container">
+    <div class="check" aria-hidden="true">✅</div>
+    <h1>{s.thanksTitle}</h1>
+    <p>{s.thanksText}</p>
+    <p class="ref" id="ref-line" hidden>{s.refLabel}: <strong id="ref-value" dir="ltr"></strong></p>
+    <script is:inline>
+      const ref = new URLSearchParams(location.search).get('ref');
+      if (ref && /^R-[\w-]{4,20}$/.test(ref)) {
+        document.getElementById('ref-value').textContent = ref;
+        document.getElementById('ref-line').hidden = false;
+      }
+    </script>
+    <a class="btn btn-ghost" href={`/${lang}/`}>{s.backHome}</a>
+  </section>
+</Base>

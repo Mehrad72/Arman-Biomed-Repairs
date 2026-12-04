@@ -1,0 +1,282 @@
+---
+import { categories, requesterTypes, type Lang } from '../data/categories';
+import { regions } from '../data/serviceArea';
+import { t } from '../i18n/strings';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
+
+const examples = Object.fromEntries(categories.map((c) => [c.id, c.examples[lang]]));
+const messages = {
+  errRequired: s.errRequired, errCategory: s.errCategory, errPhone: s.errPhone,
+  errCaptcha: s.errCaptcha, errCity: s.errCity, errTooMany: s.errTooMany, errServer: s.errServer,
+  sending: s.sending, submit: s.submit, remove: s.remove, suggestions: s.suggestions,
+};
+---
+<section id="request" class="container">
+  <form
+    class="form-card"
+    id="request-form"
+    novalidate
+    data-lang={lang}
+    data-examples={JSON.stringify(examples)}
+    data-messages={JSON.stringify(messages)}
+  >
+    <h2>{s.formTitle}</h2>
+    <input type="hidden" name="lang" value={lang} />
+    <!-- Honeypot: humans never see or fill this -->
+    <div class="visually-hidden" aria-hidden="true">
+      <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    </div>
+
+    <fieldset>
+      <legend>{s.step1} <span class="req" aria-hidden="true">*</span></legend>
+      <div class="cat-grid" role="radiogroup">
+        {categories.map((c) => (
+          <div class="cat-option">
+            <input type="radio" name="category" id={`cat-${c.id}`} value={c.id} required />
+            <label for={`cat-${c.id}`}>
+              <span class="cat-icon" aria-hidden="true">{c.icon}</span>
+              {c.name[lang]}
+            </label>
+          </div>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{s.step2}</legend>
+      <div class="field">
+        <label for="device">{s.deviceLabel} <span class="req">*</span></label>
+        <input type="text" id="device" name="device" required maxlength="150" placeholder={s.devicePlaceholder} />
+        <div class="chips" id="device-chips"></div>
+      </div>
+      <div class="field">
+        <label for="problem">{s.problemLabel} <span class="req">*</span></label>
+        <textarea id="problem" name="problem" required maxlength="2000" placeholder={s.problemPlaceholder}></textarea>
+      </div>
+      <div class="field">
+        <label for="since">{s.sinceLabel}</label>
+        <input type="text" id="since" name="since" maxlength="200" placeholder={s.sincePlaceholder} />
+      </div>
+      <div class="field">
+        <span class="label">{s.photosLabel}</span>
+        <p class="hint">{s.photosHint}</p>
+        <input type="file" id="photos" class="photo-input" accept="image/*" multiple />
+        <label for="photos" class="btn btn-ghost" style="display:inline-flex">📷 {s.addPhotos}</label>
+        <div class="photo-grid" id="photo-grid"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{s.step3}</legend>
+      <div class="field">
+        <span class="label">{s.requesterLabel}</span>
+        <div class="radio-group">
+          {Object.entries(requesterTypes[lang]).map(([value, label], i) => (
+            <label><input type="radio" name="requesterType" value={value} checked={i === 0} /> {label}</label>
+          ))}
+        </div>
+      </div>
+      <div class="field" id="org-field" hidden>
+        <label for="org">{s.orgLabel}</label>
+        <input type="text" id="org" name="org" maxlength="150" placeholder={s.orgPlaceholder} />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="name">{s.nameLabel} <span class="req">*</span></label>
+          <input type="text" id="name" name="name" required maxlength="100" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="phone">{s.phoneLabel} <span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" required maxlength="25" autocomplete="tel" inputmode="tel" placeholder={s.phonePlaceholder} />
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="city">{s.cityLabel} <span class="req">*</span></label>
+          <select id="city" name="city" required>
+            <option value="" selected disabled>{s.citySelect}</option>
+            {regions.map((r) => (
+              <optgroup label={r.name[lang]}>
+                {r.cities.map((c) => <option value={c.en}>{c[lang]}</option>)}
+              </optgroup>
+            ))}
+            <option value="Outside the GTA">{s.cityOutside}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="address">{s.addressLabel}</label>
+          <input type="text" id="address" name="address" maxlength="200" autocomplete="street-address" placeholder={s.addressPlaceholder} />
+        </div>
+      </div>
+      <div class="field">
+        <label for="email">{s.emailLabel}</label>
+        <input type="email" id="email" name="email" maxlength="150" autocomplete="email" />
+      </div>
+      <div class="field">
+        <span class="label">{s.contactMethodLabel}</span>
+        <div class="radio-group">
+          {Object.entries(s.contactMethods).map(([value, label], i) => (
+            <label><input type="radio" name="contactMethod" value={value} checked={i === 0} /> {label}</label>
+          ))}
+        </div>
+      </div>
+      <div class="field">
+        <label for="time">{s.timeLabel}</label>
+        <input type="text" id="time" name="time" maxlength="100" placeholder={s.timePlaceholder} />
+      </div>
+    </fieldset>
+
+    <div class="form-footer">
+      <div class="cf-turnstile" data-sitekey={siteKey} data-language={lang}></div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary" id="submit-btn">{s.submit}</button>
+    </div>
+  </form>
+</section>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script>
+  const MAX_PHOTOS = 5;
+  const MAX_DIM = 1600;
+
+  const form = document.getElementById('request-form') as HTMLFormElement;
+  const lang = form.dataset.lang!;
+  const examples: Record<string, string[]> = JSON.parse(form.dataset.examples!);
+  const msg: Record<string, string> = JSON.parse(form.dataset.messages!);
+  const errorBox = document.getElementById('form-error')!;
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+  const chips = document.getElementById('device-chips')!;
+  const deviceInput = document.getElementById('device') as HTMLInputElement;
+  const photoInput = document.getElementById('photos') as HTMLInputElement;
+  const photoGrid = document.getElementById('photo-grid')!;
+
+  const photos: { blob: Blob; url: string }[] = [];
+
+  // ---- Category suggestions ----
+  form.querySelectorAll<HTMLInputElement>('input[name="category"]').forEach((r) =>
+    r.addEventListener('change', () => {
+      chips.innerHTML = '';
+      const list = examples[r.value] || [];
+      if (!list.length) return;
+      const lbl = document.createElement('span');
+      lbl.className = 'chips-label';
+      lbl.textContent = msg.suggestions;
+      chips.append(lbl);
+      for (const ex of list) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.textContent = ex;
+        b.addEventListener('click', () => { deviceInput.value = ex + ' '; deviceInput.focus(); });
+        chips.append(b);
+      }
+    })
+  );
+
+  // ---- Show facility name field for clinics / hospitals / labs ----
+  const orgField = document.getElementById('org-field')!;
+  form.querySelectorAll<HTMLInputElement>('input[name="requesterType"]').forEach((r) =>
+    r.addEventListener('change', () => { orgField.hidden = r.value === 'home'; })
+  );
+
+  // ---- Photos: downscale in the browser so uploads stay small ----
+  async function resize(file: File): Promise<Blob> {
+    try {
+      const bmp = await createImageBitmap(file);
+      const scale = Math.min(1, MAX_DIM / Math.max(bmp.width, bmp.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(bmp.width * scale);
+      canvas.height = Math.round(bmp.height * scale);
+      canvas.getContext('2d')!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      return await new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej()), 'image/jpeg', 0.82));
+    } catch {
+      return file; // e.g. HEIC on browsers that can't decode it; send as-is
+    }
+  }
+
+  function renderPhotos() {
+    photoGrid.innerHTML = '';
+    photos.forEach((p, i) => {
+      const div = document.createElement('div');
+      div.className = 'photo-thumb';
+      const img = document.createElement('img');
+      img.src = p.url;
+      img.alt = '';
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.textContent = '×';
+      del.setAttribute('aria-label', msg.remove);
+      del.addEventListener('click', () => { URL.revokeObjectURL(p.url); photos.splice(i, 1); renderPhotos(); });
+      div.append(img, del);
+      photoGrid.append(div);
+    });
+  }
+
+  photoInput.addEventListener('change', async () => {
+    const files = Array.from(photoInput.files || []).filter((f) => f.type.startsWith('image/'));
+    photoInput.value = '';
+    if (photos.length + files.length > MAX_PHOTOS) showError(msg.errTooMany);
+    for (const f of files.slice(0, MAX_PHOTOS - photos.length)) {
+      const blob = await resize(f);
+      photos.push({ blob, url: URL.createObjectURL(blob) });
+    }
+    renderPhotos();
+  });
+
+  // ---- Validation & submit ----
+  function showError(text: string) {
+    errorBox.textContent = text;
+    errorBox.hidden = false;
+  }
+
+  function validate(): string | null {
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    if (!form.querySelector('input[name="category"]:checked')) {
+      form.querySelector('.cat-grid')!.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return msg.errCategory;
+    }
+    let firstBad: HTMLElement | null = null;
+    for (const id of ['device', 'problem', 'name', 'phone']) {
+      const el = document.getElementById(id) as HTMLInputElement;
+      if (!el.value.trim()) { el.setAttribute('aria-invalid', 'true'); firstBad ??= el; }
+    }
+    if (firstBad) { firstBad.focus(); return msg.errRequired; }
+    const phone = document.getElementById('phone') as HTMLInputElement;
+    const digits = phone.value.replace(/[^\d۰-۹٠-٩]/g, '');
+    if (digits.length < 7 || digits.length > 15) { phone.setAttribute('aria-invalid', 'true'); phone.focus(); return msg.errPhone; }
+    const city = document.getElementById('city') as HTMLSelectElement;
+    if (!city.value) { city.setAttribute('aria-invalid', 'true'); city.focus(); return msg.errCity; }
+    const token = (form.querySelector('[name="cf-turnstile-response"]') as HTMLInputElement | null)?.value;
+    if (!token) return msg.errCaptcha;
+    return null;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBox.hidden = true;
+    const err = validate();
+    if (err) return showError(err);
+
+    const data = new FormData(form);
+    photos.forEach((p, i) => data.append('photos', p.blob, `photo-${i + 1}.jpg`));
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = msg.sending;
+    try {
+      const res = await fetch('/api/request', { method: 'POST', body: data });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) throw new Error(json.error || 'failed');
+      window.location.href = `/${lang}/thanks/?ref=${encodeURIComponent(json.ref || '')}`;
+    } catch {
+      showError(msg.errServer);
+      (window as any).turnstile?.reset();
+      submitBtn.disabled = false;
+      submitBtn.textContent = msg.submit;
+    }
+  });
+</script>

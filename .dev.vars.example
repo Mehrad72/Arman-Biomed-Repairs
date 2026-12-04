@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local testing (never commit .dev.vars).
+# In production, set these in Cloudflare Pages > Settings > Variables and Secrets.
+TELEGRAM_BOT_TOKEN=123456:ABC-your-bot-token
+TELEGRAM_CHAT_ID=123456789
+RESEND_API_KEY=re_xxxxxxxxx
+TECH_EMAIL=technician@example.com
+# Cloudflare test secret: always passes. Replace with your real secret in production.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA

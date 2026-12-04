@@ -1,0 +1,110 @@
+// Medical equipment categories shown to the customer.
+// Edit this file to add/remove categories or example devices.
+
+export type Lang = 'fa' | 'en';
+
+export interface Category {
+  id: string;
+  icon: string; // emoji keeps things dependency-free; swap for SVGs later if desired
+  name: Record<Lang, string>;
+  examples: Record<Lang, string[]>;
+}
+
+export const categories: Category[] = [
+  {
+    id: 'monitoring',
+    icon: '📈',
+    name: { fa: 'مانیتورینگ بیمار', en: 'Patient monitoring' },
+    examples: {
+      fa: ['مانیتور علائم حیاتی', 'پالس اکسیمتر', 'فشارسنج دیجیتال', 'کاپنوگراف', 'مانیتور جنین (NST)'],
+      en: ['Vital signs monitor', 'Pulse oximeter', 'Digital BP monitor', 'Capnograph', 'Fetal monitor (CTG)'],
+    },
+  },
+  {
+    id: 'respiratory',
+    icon: '🫁',
+    name: { fa: 'تنفسی', en: 'Respiratory' },
+    examples: {
+      fa: ['اکسیژن‌ساز', 'ونتیلاتور', 'دستگاه CPAP / BiPAP', 'نبولایزر', 'دستگاه ساکشن', 'دستگاه بیهوشی'],
+      en: ['Oxygen concentrator', 'Ventilator', 'CPAP / BiPAP', 'Nebulizer', 'Suction unit', 'Anesthesia machine'],
+    },
+  },
+  {
+    id: 'cardiology',
+    icon: '❤️',
+    name: { fa: 'قلب و الکتروفیزیولوژی', en: 'Cardiology' },
+    examples: {
+      fa: ['الکتروکاردیوگراف (ECG)', 'دفیبریلاتور / AED', 'هولتر', 'تست ورزش', 'پمپ سرنگ / انفوزیون'],
+      en: ['ECG machine', 'Defibrillator / AED', 'Holter monitor', 'Stress test system', 'Syringe / infusion pump'],
+    },
+  },
+  {
+    id: 'imaging',
+    icon: '🩻',
+    name: { fa: 'تصویربرداری و تشخیصی', en: 'Imaging & diagnostics' },
+    examples: {
+      fa: ['سونوگرافی', 'رادیولوژی / X-ray', 'C-arm', 'نگاتوسکوپ', 'آندوسکوپ'],
+      en: ['Ultrasound', 'X-ray unit', 'C-arm', 'X-ray viewer', 'Endoscope'],
+    },
+  },
+  {
+    id: 'lab',
+    icon: '🧪',
+    name: { fa: 'آزمایشگاهی', en: 'Laboratory' },
+    examples: {
+      fa: ['سانتریفیوژ', 'آنالایزر بیوشیمی', 'سل کانتر (CBC)', 'انکوباتور', 'میکروسکوپ', 'بن‌ماری'],
+      en: ['Centrifuge', 'Biochemistry analyzer', 'Hematology analyzer', 'Incubator', 'Microscope', 'Water bath'],
+    },
+  },
+  {
+    id: 'sterilization',
+    icon: '♨️',
+    name: { fa: 'استریلیزاسیون', en: 'Sterilization' },
+    examples: {
+      fa: ['اتوکلاو', 'فور (هوای گرم)', 'دستگاه شستشوی اولتراسونیک', 'پلاسما استریلایزر'],
+      en: ['Autoclave', 'Dry heat sterilizer', 'Ultrasonic cleaner', 'Plasma sterilizer'],
+    },
+  },
+  {
+    id: 'surgical',
+    icon: '🔪',
+    name: { fa: 'اتاق عمل', en: 'Operating room' },
+    examples: {
+      fa: ['دستگاه الکتروکوتر', 'چراغ سیالیتیک', 'تخت جراحی', 'پمپ ساکشن جراحی', 'گرم‌کن بیمار'],
+      en: ['Electrosurgical unit', 'Surgical light', 'Operating table', 'Surgical suction', 'Patient warmer'],
+    },
+  },
+  {
+    id: 'rehab',
+    icon: '🛏️',
+    name: { fa: 'فیزیوتراپی، تخت و ویلچر', en: 'Physio, beds & mobility' },
+    examples: {
+      fa: ['تخت برقی بیمار', 'ویلچر برقی', 'دستگاه TENS / الکتروتراپی', 'اولتراسوند درمانی', 'بالابر بیمار'],
+      en: ['Electric hospital bed', 'Power wheelchair', 'TENS / electrotherapy', 'Therapeutic ultrasound', 'Patient lift'],
+    },
+  },
+  {
+    id: 'dental',
+    icon: '🦷',
+    name: { fa: 'دندانپزشکی', en: 'Dental' },
+    examples: {
+      fa: ['یونیت دندانپزشکی', 'کمپرسور دندانپزشکی', 'لایت کیور', 'رادیوگرافی دندان'],
+      en: ['Dental chair unit', 'Dental compressor', 'Curing light', 'Dental X-ray'],
+    },
+  },
+  {
+    id: 'other',
+    icon: '❓',
+    name: { fa: 'سایر', en: 'Other' },
+    examples: { fa: [], en: [] },
+  },
+];
+
+export const categoryName = (id: string, lang: Lang) =>
+  categories.find((c) => c.id === id)?.name[lang] ?? id;
+
+// Who is sending the request. Helps the technician prioritize.
+export const requesterTypes = {
+  fa: { home: 'بیمار / منزل', clinic: 'مطب / کلینیک', hospital: 'بیمارستان', lab: 'آزمایشگاه', other: 'سایر' },
+  en: { home: 'Patient / home', clinic: 'Clinic / practice', hospital: 'Hospital', lab: 'Laboratory', other: 'Other' },
+} as const;
