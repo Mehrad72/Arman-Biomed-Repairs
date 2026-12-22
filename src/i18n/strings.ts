@@ -14,8 +14,8 @@ export const strings = {
     callDirect: 'تماس مستقیم',
     howTitle: 'چطور کار می‌کند؟',
     areaTitle: 'منطقه خدمات',
-    areaText: 'خدمات در محل در تورنتو و تمام شهرهای GTA ارائه می‌شود:',
-    areaOutside: 'خارج از این مناطق هستید؟ درخواست را بفرستید تا بررسی کنم.',
+    areaText: 'خدمات در محل در سراسر تورنتو و GTA، از جمله نورث یورک، وان، ریچموند هیل، میسیساگا و مناطق اطراف.',
+    areaOutside: 'مطمئن نیستید در محدوده هستید؟ درخواست را بفرستید تا خبرتان کنم.',
     steps: [
       { title: 'دستگاه را انتخاب کنید', text: 'نوع تجهیزات را انتخاب کنید و نام، برند و مدل را بنویسید.' },
       { title: 'مشکل را شرح دهید', text: 'توضیح دهید چه اتفاقی افتاده و اگر می‌توانید عکس بفرستید.' },
@@ -102,8 +102,8 @@ export const strings = {
     callDirect: 'Call directly',
     howTitle: 'How it works',
     areaTitle: 'Service area',
-    areaText: 'On-site service across Toronto and every municipality in the GTA:',
-    areaOutside: 'Outside these areas? Send a request anyway and I’ll let you know.',
+    areaText: 'On-site service across Toronto and the GTA, including North York, Vaughan, Richmond Hill, Mississauga and surrounding areas.',
+    areaOutside: 'Not sure if you’re in range? Send a request and I’ll let you know.',
     steps: [
       { title: 'Pick your device', text: 'Choose the equipment type and enter the name, brand and model.' },
       { title: 'Describe the problem', text: 'Tell us what happened and add photos if you can.' },

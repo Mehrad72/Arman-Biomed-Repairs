@@ -82,12 +82,13 @@ a { color: var(--primary); }
 
 /* Service area */
 .area { margin-bottom: 4rem; }
-.area > p { text-align: center; color: var(--muted); margin: -0.75rem 0 1.5rem; }
-.area-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
-.area-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
-.area-card h3 { margin: 0 0 .4rem; font-size: 1rem; color: var(--primary); }
-.area-card ul { margin: 0; padding: 0; list-style: none; font-size: .92rem; color: var(--muted); }
-.area .area-note { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 1rem; }
+.area-card {
+  max-width: 720px; margin-inline: auto; text-align: center;
+  background: var(--primary-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem;
+}
+.area-card h2 { margin-bottom: .5rem; }
+.area-card p { margin: 0; font-size: 1.05rem; }
+.area-card .area-note { color: var(--muted); font-size: .9rem; margin-top: .5rem; }
 
 /* How it works */
 section h2 { font-size: 1.5rem; margin: 0 0 1.5rem; text-align: center; }

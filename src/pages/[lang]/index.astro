@@ -3,8 +3,6 @@ import Base from '../../layouts/Base.astro';
 import RequestForm from '../../components/RequestForm.astro';
 import { t, langs } from '../../i18n/strings';
 import type { Lang } from '../../data/categories';
-import { regions } from '../../data/serviceArea';
-
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
 }
@@ -43,17 +41,11 @@ const phone = import.meta.env.PUBLIC_TECH_PHONE;
   </section>
 
   <section class="container area" id="area">
-    <h2>{s.areaTitle}</h2>
-    <p>{s.areaText}</p>
-    <div class="area-grid">
-      {regions.map((r) => (
-        <div class="area-card">
-          <h3>{r.name[lang]}</h3>
-          <ul>{r.cities.map((c) => <li>{c[lang]}</li>)}</ul>
-        </div>
-      ))}
+    <div class="area-card">
+      <h2><span aria-hidden="true">📍</span> {s.areaTitle}</h2>
+      <p>{s.areaText}</p>
+      <p class="area-note">{s.areaOutside}</p>
     </div>
-    <p class="area-note">{s.areaOutside}</p>
   </section>
 
   <section class="container">
