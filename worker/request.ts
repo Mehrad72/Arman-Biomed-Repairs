@@ -1,10 +1,10 @@
-// Cloudflare Pages Function: POST /api/request
+// Form handler for POST /api/request (called from worker/index.ts).
 // Receives the repair form, verifies Turnstile, then notifies the technician
 // via Telegram (message + photos) and email (Resend, photos attached).
 
-import { categoryName, requesterTypes } from '../../src/data/categories';
+import { categoryName, requesterTypes } from '../src/data/categories';
 
-interface Env {
+export interface Env {
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
   RESEND_API_KEY?: string;
@@ -12,8 +12,6 @@ interface Env {
   EMAIL_FROM?: string; // optional; defaults to Resend's shared sender
   TURNSTILE_SECRET?: string;
 }
-
-interface Ctx { request: Request; env: Env }
 
 const MAX_PHOTOS = 5;
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
@@ -29,7 +27,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const field = (fd: FormData, name: string, max: number) =>
   String(fd.get(name) ?? '').trim().slice(0, max);
 
-export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> => {
+export async function handleRequest(request: Request, env: Env): Promise<Response> {
   let fd: FormData;
   try {
     fd = await request.formData();
@@ -127,7 +125,7 @@ export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> =>
   results.forEach((r) => r.status === 'rejected' && console.error('Notify failed:', r.reason));
   const anyOk = results.some((r) => r.status === 'fulfilled');
   return anyOk ? json({ ok: true, ref }) : json({ ok: false, error: 'delivery_failed' }, 502);
-};
+}
 
 async function sendTelegram(env: Env, ref: string, rows: [string, string][], photos: File[]) {
   const api = `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}`;

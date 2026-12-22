@@ -1,0 +1,16 @@
+{
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "arman-biomed-repairs",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Only /api/* wakes the Worker; pages and images are served directly (free, unlimited).
+    "run_worker_first": ["/api/*"]
+  },
+  // Keep plain-text variables set in the dashboard when deploying.
+  // Secrets (keys, tokens) are always kept.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

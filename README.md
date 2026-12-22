@@ -3,8 +3,8 @@
 A bilingual (Persian/English) site for a medical equipment technician. Customers (patients, clinics, hospitals, labs) pick their equipment, describe the problem, attach photos and send. The technician gets the request instantly on **Telegram** and by **email**. It runs entirely on free tiers, with no database and no server to maintain.
 
 ## Stack (all free)
-- **Cloudflare Pages**: hosts the site, with unlimited bandwidth
-- **Pages Functions**: `functions/api/request.ts` handles the form (100k requests/day free)
+- **Cloudflare Workers + static assets**: hosts the site (pages are served free and unlimited)
+- **Worker**: `worker/index.ts` + `worker/request.ts` handle the form (100k requests/day free)
 - **Cloudflare Turnstile**: spam protection
 - **Telegram Bot API**: instant message and photos
 - **Resend**: email with photos attached (3,000/month free)
@@ -24,7 +24,7 @@ npm run dev                 # http://localhost:4321/fa/ (UI only)
 
 # To test the form backend:
 cp .dev.vars.example .dev.vars   # fill in real keys
-npm run build && npm run preview # http://localhost:8788
+npm run build && npm run preview # http://localhost:8787
 ```
 
 ## One-time setup
@@ -52,24 +52,35 @@ Requests then collect in their own label/folder, with a badge count of unread on
 ### 3. Turnstile
 Cloudflare dashboard → **Turnstile** → Add widget → copy the **Site key** and **Secret key**. Add your `*.pages.dev` domain (and any custom domain) to the widget's hostnames.
 
-### 4. Deploy to Cloudflare Pages
+### 4. Deploy to Cloudflare (Workers)
 1. Push this folder to a GitHub repository.
-2. Cloudflare dashboard → **Workers & Pages** → Create → Pages → Connect to Git → pick the repository.
-3. Build command `npm run build`, output directory `dist`.
-4. **Settings → Variables and Secrets** (Production):
+2. Cloudflare dashboard → **Workers & Pages** → Create → Import a repository → pick the repository.
+3. Build settings:
+   - Build command: `npm run build`
+   - Deploy command: `npx wrangler deploy`
+   - Root directory: leave **empty** (`/`), the repository root. Not `/dist`.
+   - The Worker's name must match `"name"` in `wrangler.jsonc` (`arman-biomed-repairs`).
+4. Variables go in **two different places**:
 
-| Name | Value | Type |
-|---|---|---|
-| `PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key | Plain text |
-| `PUBLIC_TECH_PHONE` | e.g. `+14165550123` (optional) | Plain text |
-| `PUBLIC_SITE_URL` | your live address, e.g. `https://arman-repair.pages.dev` | Plain text |
-| `TURNSTILE_SECRET` | Turnstile secret key | Secret |
-| `TELEGRAM_BOT_TOKEN` | bot token | Secret |
-| `TELEGRAM_CHAT_ID` | chat ID | Secret |
-| `RESEND_API_KEY` | Resend key | Secret |
-| `TECH_EMAIL` | your email | Secret |
+**Settings → Build → Build variables** (baked into the pages at build time):
 
-5. Redeploy and send a test request from the live site.
+| Name | Value |
+|---|---|
+| `PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key |
+| `PUBLIC_SITE_URL` | your live address, e.g. `https://arman-biomed-repairs.<you>.workers.dev` |
+| `PUBLIC_TECH_PHONE` | e.g. `+14165550123` (optional) |
+
+**Settings → Variables and Secrets** (read by the form backend at runtime; choose type **Secret**):
+
+| Name | Value |
+|---|---|
+| `TURNSTILE_SECRET` | Turnstile secret key |
+| `TELEGRAM_BOT_TOKEN` | bot token |
+| `TELEGRAM_CHAT_ID` | chat ID |
+| `RESEND_API_KEY` | Resend key |
+| `TECH_EMAIL` | your email |
+
+5. Retry the build (Deployments → Retry build) and send a test request from the live site.
 
 Either channel is optional: if only Telegram or only email is configured, the site uses that one. A request succeeds if at least one channel delivers.
 
