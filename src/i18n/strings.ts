@@ -5,11 +5,11 @@ export const strings = {
   fa: {
     dir: 'rtl',
     siteName: 'آرمان | تعمیرات تجهیزات پزشکی',
-    metaDescription: 'تعمیر تخصصی تجهیزات پزشکی در تورنتو و GTA، در سطح سخت‌افزار و برد، با ۲۵ سال سابقه کار برای کلینیک‌ها و بیمارستان‌ها. درخواست تعمیر را آنلاین ثبت کنید.',
+    metaDescription: 'تعمیر تخصصی تجهیزات پزشکی خانگی و بیمارستانی (اکسیژن‌ساز، CPAP، نبولایزر و ...) در تورنتو و GTA، در سطح سخت‌افزار و برد، با ۲۵ سال سابقه کار برای کلینیک‌ها و بیمارستان‌ها. درخواست تعمیر را آنلاین ثبت کنید.',
     seoTitle: 'آرمان — تعمیر تجهیزات پزشکی در تورنتو و GTA',
     switchLang: 'English',
     heroTitle: 'تعمیر تخصصی تجهیزات پزشکی',
-    heroSubtitle: '۲۵ سال تجربه در عیب‌یابی و تعمیر سخت‌افزاری تجهیزات پزشکی، از مطب و کلینیک تا بیمارستان‌های بزرگ. خدمات در تورنتو و سراسر GTA.',
+    heroSubtitle: '۲۵ سال تجربه در عیب‌یابی و تعمیر سخت‌افزاری تجهیزات پزشکی، از تجهیزات خانگی مثل اکسیژن‌ساز و CPAP تا دستگاه‌های کلینیک و بیمارستان. خدمات در تورنتو و سراسر GTA.',
     heroCta: 'ثبت درخواست تعمیر',
     callDirect: 'تماس مستقیم',
     howTitle: 'چطور کار می‌کند؟',
@@ -81,6 +81,7 @@ export const strings = {
     servicesTitle: 'خدمات',
     // PLACEHOLDER: adjust to the technician's real services
     services: [
+      'تعمیر تجهیزات پزشکی خانگی: اکسیژن‌ساز، CPAP/BiPAP، نبولایزر، تخت و ویلچر برقی',
       'عیب‌یابی و تعمیر برد الکترونیکی',
       'تعمیر منبع تغذیه و باتری',
       'تعویض و تعمیر سنسورها، پمپ‌ها و موتورها',
@@ -92,11 +93,11 @@ export const strings = {
   en: {
     dir: 'ltr',
     siteName: 'Arman | Medical Equipment Repair',
-    metaDescription: 'Medical equipment repair in Toronto & the GTA. Board-level hardware repair with 25 years of experience serving clinics and hospitals. Send a repair request online.',
+    metaDescription: 'Home and clinical medical equipment repair in Toronto & the GTA: oxygen concentrators, CPAP, nebulizers and more. Board-level hardware repair with 25 years of experience serving clinics and hospitals. Send a repair request online.',
     seoTitle: 'Arman — Medical Equipment Repair in Toronto & the GTA',
     switchLang: 'فارسی',
     heroTitle: 'Expert medical equipment repair',
-    heroSubtitle: '25 years of hands-on, hardware-level repair of medical equipment, from small clinics to major hospitals. Serving Toronto and the entire GTA.',
+    heroSubtitle: '25 years of hands-on, hardware-level repair of medical equipment, from home equipment like oxygen concentrators and CPAP machines to clinic and hospital devices. Serving Toronto and the entire GTA.',
     heroCta: 'Request a repair',
     callDirect: 'Call directly',
     howTitle: 'How it works',
@@ -168,6 +169,7 @@ export const strings = {
     servicesTitle: 'Services',
     // PLACEHOLDER: adjust to the technician's real services
     services: [
+      'Home medical equipment: oxygen concentrators, CPAP/BiPAP, nebulizers, beds & power wheelchairs',
       'Electronic board fault finding & repair',
       'Power supply and battery repair',
       'Sensor, pump and motor repair/replacement',

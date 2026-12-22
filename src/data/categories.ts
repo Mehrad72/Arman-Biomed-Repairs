@@ -12,6 +12,15 @@ export interface Category {
 
 export const categories: Category[] = [
   {
+    id: 'home',
+    icon: '🏠',
+    name: { fa: 'تجهیزات پزشکی خانگی', en: 'Home medical equipment' },
+    examples: {
+      fa: ['اکسیژن‌ساز خانگی', 'اکسیژن‌ساز پرتابل', 'دستگاه CPAP / APAP', 'دستگاه BiPAP', 'نبولایزر', 'ساکشن خانگی', 'تخت برقی بیمار', 'ویلچر برقی / اسکوتر', 'بالابر بیمار', 'پمپ تشک مواج', 'فشارسنج / پالس اکسیمتر'],
+      en: ['Home oxygen concentrator', 'Portable oxygen concentrator', 'CPAP / APAP machine', 'BiPAP machine', 'Nebulizer', 'Home suction unit', 'Home care bed', 'Power wheelchair / scooter', 'Patient lift', 'Pressure mattress pump', 'BP monitor / pulse oximeter'],
+    },
+  },
+  {
     id: 'monitoring',
     icon: '📈',
     name: { fa: 'مانیتورینگ بیمار', en: 'Patient monitoring' },
@@ -25,8 +34,8 @@ export const categories: Category[] = [
     icon: '🫁',
     name: { fa: 'تنفسی', en: 'Respiratory' },
     examples: {
-      fa: ['اکسیژن‌ساز', 'ونتیلاتور', 'دستگاه CPAP / BiPAP', 'نبولایزر', 'دستگاه ساکشن', 'دستگاه بیهوشی'],
-      en: ['Oxygen concentrator', 'Ventilator', 'CPAP / BiPAP', 'Nebulizer', 'Suction unit', 'Anesthesia machine'],
+      fa: ['ونتیلاتور', 'دستگاه بیهوشی', 'اکسیژن‌تراپی با جریان بالا (HFNC)', 'ساکشن بیمارستانی', 'اکسیژن‌ساز بیمارستانی', 'اسپیرومتر'],
+      en: ['Ventilator', 'Anesthesia machine', 'High-flow oxygen (HFNC)', 'Hospital suction unit', 'Clinical oxygen concentrator', 'Spirometer'],
     },
   },
   {
@@ -77,10 +86,10 @@ export const categories: Category[] = [
   {
     id: 'rehab',
     icon: '🛏️',
-    name: { fa: 'فیزیوتراپی، تخت و ویلچر', en: 'Physio, beds & mobility' },
+    name: { fa: 'فیزیوتراپی و تخت بیمارستانی', en: 'Physiotherapy & hospital beds' },
     examples: {
-      fa: ['تخت برقی بیمار', 'ویلچر برقی', 'دستگاه TENS / الکتروتراپی', 'اولتراسوند درمانی', 'بالابر بیمار'],
-      en: ['Electric hospital bed', 'Power wheelchair', 'TENS / electrotherapy', 'Therapeutic ultrasound', 'Patient lift'],
+      fa: ['دستگاه TENS / الکتروتراپی', 'اولتراسوند درمانی', 'دستگاه کشش (تراکشن)', 'لیزر درمانی', 'تخت برقی بیمارستانی'],
+      en: ['TENS / electrotherapy', 'Therapeutic ultrasound', 'Traction unit', 'Therapy laser', 'Electric hospital bed'],
     },
   },
   {
