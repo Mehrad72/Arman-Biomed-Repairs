@@ -69,7 +69,7 @@ const jsonLd = structuredData && {
           <span>{s.siteName}</span>
         </a>
         <nav class="header-actions">
-          {phone && <a class="link-phone" href={`tel:${phone}`} dir="ltr">{phone}</a>}
+          {phone && <a class="link-phone" href={`sms:${phone}`} dir="ltr" title={s.textDirect}>💬 {phone}</a>}
           <a class="lang-switch" href={`/${other}/${path}`} hreflang={other} lang={other}>{s.switchLang}</a>
         </nav>
       </div>

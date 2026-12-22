@@ -17,7 +17,7 @@ const MAX_PHOTOS = 5;
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 const MAX_TOTAL_BYTES = 15 * 1024 * 1024;
 
-const CONTACT_LABELS: Record<string, string> = { call: 'تماس تلفنی', whatsapp: 'واتس‌اپ', telegram: 'تلگرام' };
+const CONTACT_LABELS: Record<string, string> = { sms: '💬 پیامک', email: '✉️ ایمیل', whatsapp: 'واتس‌اپ', telegram: 'تلگرام' };
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
@@ -61,6 +61,7 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
   const digits = data.phone.replace(/[^\d۰-۹٠-٩]/g, '');
   if (digits.length < 7 || digits.length > 15) return json({ ok: false, error: 'bad_phone' }, 400);
   if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) data.email = '';
+  if (data.contactMethod === 'email' && !data.email) return json({ ok: false, error: 'email_required' }, 400);
 
   // Photos
   const photos: File[] = [];
@@ -106,8 +107,8 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
     ['ایمیل', data.email],
     ['شهر / منطقه', data.city],
     ['آدرس / تقاطع', data.address],
-    ['روش تماس', CONTACT_LABELS[data.contactMethod] ?? data.contactMethod],
-    ['زمان تماس', data.time],
+    ['جواب از طریق', CONTACT_LABELS[data.contactMethod] ?? data.contactMethod],
+    ['زمان پیگیری', data.time],
     ['زبان سایت', lang === 'fa' ? 'فارسی' : 'انگلیسی'],
     ['تعداد عکس', String(photos.length)],
   ].filter(([, v]) => v) as [string, string][];

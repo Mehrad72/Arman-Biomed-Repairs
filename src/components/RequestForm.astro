@@ -11,7 +11,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x0000000000000000
 const examples = Object.fromEntries(categories.map((c) => [c.id, c.examples[lang]]));
 const messages = {
   errRequired: s.errRequired, errCategory: s.errCategory, errPhone: s.errPhone,
-  errCaptcha: s.errCaptcha, errCity: s.errCity, errTooMany: s.errTooMany, errServer: s.errServer,
+  errCaptcha: s.errCaptcha, errCity: s.errCity, errEmail: s.errEmail, errTooMany: s.errTooMany, errServer: s.errServer,
   sending: s.sending, submit: s.submit, remove: s.remove, suggestions: s.suggestions,
 };
 ---
@@ -251,6 +251,11 @@ const messages = {
     if (digits.length < 7 || digits.length > 15) { phone.setAttribute('aria-invalid', 'true'); phone.focus(); return msg.errPhone; }
     const city = document.getElementById('city') as HTMLSelectElement;
     if (!city.value) { city.setAttribute('aria-invalid', 'true'); city.focus(); return msg.errCity; }
+    const email = document.getElementById('email') as HTMLInputElement;
+    const wantsEmail = (form.querySelector('input[name="contactMethod"]:checked') as HTMLInputElement | null)?.value === 'email';
+    if ((wantsEmail || email.value.trim()) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+      email.setAttribute('aria-invalid', 'true'); email.focus(); return msg.errEmail;
+    }
     const token = (form.querySelector('[name="cf-turnstile-response"]') as HTMLInputElement | null)?.value;
     if (!token) return msg.errCaptcha;
     return null;

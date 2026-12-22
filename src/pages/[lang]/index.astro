@@ -16,7 +16,7 @@ const phone = import.meta.env.PUBLIC_TECH_PHONE;
     <p>{s.heroSubtitle}</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#request">{s.heroCta}</a>
-      {phone && <a class="btn btn-ghost" href={`tel:${phone}`}>📞 {s.callDirect}</a>}
+      {phone && <a class="btn btn-ghost" href={`sms:${phone}`}>💬 {s.textDirect}</a>}
     </div>
   </section>
 
